@@ -103,7 +103,6 @@ function M.render()
   if utils().is_narrow(M.opts.min_width) then return '' end
 
   local bufnr = vim.api.nvim_get_current_buf()
-  if not cache().lsp_attached[bufnr] then return '' end
   if #vim.lsp.get_clients({ bufnr = bufnr }) == 0 then return '' end
 
   local icons = M.opts.icons or {}
